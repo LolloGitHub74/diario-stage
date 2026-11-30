@@ -6619,3 +6619,119 @@ html.show-start .sound-toggle { display: none; }
 
     .world-page[data-world="5"] .knight-walker.is-resting:not(.is-walking) { animation: none; }
 }
+
+
+/* Mondo 5: la scritta THE END e' di metallo (bande lucide fisse e un
+   riflesso che la attraversa ogni tanto, con due scintille), e dagli
+   alberi rosa cadono petali. La sagoma delle lettere e' in
+   mondo-5-lettere.webp */
+.w5-metal,
+.w5-glint {
+    position: absolute;
+    left: 46.167%;
+    top: 16.685%;
+    width: 13.021%;
+    height: 5.524%;
+    z-index: 1;
+    pointer-events: none;
+    -webkit-mask: url("../immagini/mondo-5-lettere.webp") 0 0 / 100% 100% no-repeat;
+    mask: url("../immagini/mondo-5-lettere.webp") 0 0 / 100% 100% no-repeat;
+}
+
+
+.w5-metal {
+    mix-blend-mode: overlay;
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.95) 0 14%,
+        rgba(255, 255, 255, 0.2) 14% 34%,
+        rgba(60, 25, 0, 0.75) 34% 52%,
+        rgba(255, 244, 190, 0.9) 52% 70%,
+        rgba(255, 200, 80, 0.4) 70% 100%);
+}
+
+
+.w5-glint {
+    background: linear-gradient(105deg,
+        rgba(255, 255, 255, 0) 0 42%,
+        rgba(255, 255, 255, 0.55) 42% 47%,
+        rgba(255, 255, 255, 0.82) 47% 53%,
+        rgba(255, 255, 255, 0.55) 53% 58%,
+        rgba(255, 255, 255, 0) 58% 100%) 0 0 / 250% 100% no-repeat;
+    animation: w5-glint 4.2s steps(16) infinite;
+}
+
+
+@keyframes w5-glint {
+    0%, 8%  { background-position: 0% 0; }
+    40%     { background-position: 100% 0; }
+    100%    { background-position: 100% 0; }
+}
+
+
+/* Scintilla a croce sul bordo delle lettere, accesa mentre passa il riflesso */
+.w5-star {
+    --p: calc(100cqw / 1774);
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    z-index: 1;
+    width: calc(11 * var(--p));
+    height: calc(11 * var(--p));
+    translate: -50% -50%;
+    background:
+        linear-gradient(#fff, #fff) center / 100% calc(2 * var(--p)) no-repeat,
+        linear-gradient(#fff, #fff) center / calc(2 * var(--p)) 100% no-repeat;
+    pointer-events: none;
+    opacity: 0;
+    animation: w5-star 4.2s steps(1) var(--w, 0s) infinite;
+}
+
+
+@keyframes w5-star {
+    0%, 12%  { opacity: 0; transform: scale(0.4); }
+    14%      { opacity: 1; transform: scale(0.7); }
+    18%      { opacity: 1; transform: scale(1.2); }
+    22%      { opacity: 1; transform: scale(0.7); }
+    26%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+
+/* Petali: cadono piano oscillando e si spengono */
+.w5-fx {
+    --p: calc(100cqw / 1774);
+}
+
+
+.w5-petal {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: max(3px, calc(var(--s, 4) * var(--p)));
+    height: max(2px, calc(var(--s, 4) * 0.7 * var(--p)));
+    background: var(--c, #ffb0d0);
+    box-shadow: 0 0 0 max(1px, calc(1.3 * var(--p))) rgba(110, 20, 75, 0.85);
+    opacity: 0;
+    animation: w5-petal var(--d, 6s) steps(24) infinite;
+    animation-delay: var(--w, 0s);
+}
+
+
+@keyframes w5-petal {
+    0%   { opacity: 0; transform: translate(0, 0); }
+    10%  { opacity: 1; }
+    35%  { transform: translate(calc(var(--sx, 1cqw) * 0.7), calc(var(--r, 7cqw) * 0.35)); }
+    65%  { opacity: 0.95; transform: translate(calc(var(--sx, 1cqw) * 0.1), calc(var(--r, 7cqw) * 0.7)); }
+    100% { opacity: 0; transform: translate(var(--sx, 1cqw), var(--r, 7cqw)); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .w5-glint,
+    .w5-star,
+    .w5-petal { animation: none; }
+
+    .w5-glint,
+    .w5-star,
+    .w5-petal { display: none; }
+}
