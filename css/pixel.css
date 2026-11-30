@@ -6569,3 +6569,23 @@ body:not([data-screen]) .sound-toggle {
 
 /* La schermata START resta pulita */
 html.show-start .sound-toggle { display: none; }
+
+
+/* =========================================================
+   MONDO 5: la piazza finale. Il video dei colleghi che saltano sta sopra
+   l'immagine, nel riquadro dei personaggi (550 x 360 px dell'immagine
+   1774 x 887, a partire da 650,240) ed è ritagliato da una maschera: si vede
+   solo dove i personaggi si muovono, il resto è l'immagine ferma
+   ========================================================= */
+
+.piazza-video {
+    position: absolute;
+    left: 36.64%;
+    top: 27.06%;
+    width: 31%;
+    height: 40.58%;
+    display: block;
+    -webkit-mask: url("../immagini/mondo-5-maschera.webp") 0 0 / 100% 100% no-repeat;
+    mask: url("../immagini/mondo-5-maschera.webp") 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}

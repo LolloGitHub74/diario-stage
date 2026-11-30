@@ -103,7 +103,8 @@
         const knight = knights[world];
         const here = knight ? knight.week() : 0;
         // Verso un falò bloccato non si va
-        if (here && stage.state(here + step) === "locked") return;
+        const prossima = here + step;
+        if (here && prossima >= 1 && prossima <= weeks.length && stage.state(prossima) === "locked") return;
         if (!here || Math.ceil((here + step) / 4) !== world) {
             goWorld(world + step);
             return;
@@ -123,6 +124,28 @@
             page.scrollLeft += event.deltaY;
         }, { passive: false });
     });
+
+    // ---------- Il video della piazza finale ----------
+    // Si scarica e parte quando la pagina è visibile, si ferma quando non lo è
+    // (altro mondo, altra schermata, scheda nascosta). Con "riduci movimento"
+    // resta l'immagine ferma.
+
+    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.querySelectorAll("video[data-src]").forEach(function (video) {
+        if (calmo || !("IntersectionObserver" in window)) return;
+        new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    if (!video.getAttribute("src")) video.src = video.dataset.src;
+                    const p = video.play();
+                    if (p && p.catch) p.catch(function () { /* il browser lo avvia appena può */ });
+                } else {
+                    video.pause();
+                }
+            });
+        }).observe(video);
+    });
+
 
     // ---------- Il cavaliere ----------
 
@@ -204,8 +227,11 @@
         });
         const weeksHere = Object.keys(spots).map(Number).sort(function (a, b) { return a - b; });
         // Mondo ancora tutto bloccato: il cavaliere aspetta sul sentiero,
-        // un po' prima del primo falò (settimana "0")
-        const waitAt = Math.max(0, spots[weeksHere[0]].s - 10);
+        // un po' prima del primo falò (settimana "0").
+        // Un mondo senza falò (la piazza finale) ha un punto di sosta fisso: data-rest-x
+        const waitAt = weeksHere.length
+            ? Math.max(0, spots[weeksHere[0]].s - 10)
+            : distanceAtX(Number(page.dataset.restX) || 0);
         const waitPoint = pointAt(waitAt);
         spots[0] = { s: waitAt, x: waitPoint.x, y: waitPoint.y };
         // Entra da fuori il bordo sinistro, oppure esce da una porta della mappa

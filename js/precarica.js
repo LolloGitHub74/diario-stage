@@ -45,6 +45,7 @@
             lista(["lav-legno", "lav-cornice", "lav-targa", "lav-linguetta", "lav-linguetta-attiva", "lav-pergamena-1",
                    "lav-pergamena-2", "lav-pergamena-3", "lav-freccia-sx", "lav-freccia-dx", "lav-clessidra",
                    "lav-pugnale", "lav-sigillo"]),
+            [I + "mondo-5.webp", I + "mondo-5-maschera.webp", I + "mondo-5-salti.mp4"],
             lista(["lib-scaffale", "lib-libro", "lib-pagina-62", "lib-pagina-61", "lib-pagina-60", "lib-pagina-59",
                    "inv-lavagna", "inv-arma-spada", "inv-arma-arco", "inv-arma-balestra", "inv-arma-martello",
                    "inv-arma-corno", "inv-arma-lancia"])
@@ -52,6 +53,10 @@
     }
 
     function carica(url) {
+        // Il video lo scarica con fetch (finisce nella cache del browser); le immagini con Image
+        if (/\.mp4$/.test(url)) {
+            return fetch(url, { priority: "low" }).then(function (r) { return r.blob(); }).catch(function () {});
+        }
         return new Promise(function (resolve) {
             const img = new Image();
             img.fetchPriority = "low";
