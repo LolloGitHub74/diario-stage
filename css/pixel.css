@@ -6589,3 +6589,33 @@ html.show-start .sound-toggle { display: none; }
     mask: url("../immagini/mondo-5-maschera.webp") 0 0 / 100% 100% no-repeat;
     pointer-events: none;
 }
+
+
+/* Mondo 5, la piazza: il cavaliere e' piu' grande, come i colleghi.
+   Arrivato sul sentiero salta sul posto: tre disegni (in piedi, in aria,
+   in piedi) di cavaliere-salta.webp */
+.world-page[data-world="5"] .knight-walker {
+    height: 14%;
+}
+
+
+.world-page[data-world="5"] .knight-walker.is-resting:not(.is-walking) {
+    height: 18%;
+    aspect-ratio: 160 / 244;
+    background: url("../immagini/cavaliere-salta.webp") 0 0 / 300% 100% no-repeat;
+    animation: knight-jump 1.1s steps(1) infinite;
+}
+
+
+@keyframes knight-jump {
+    0%      { background-position: 0% 0; }
+    45%     { background-position: 50% 0; }
+    75%     { background-position: 100% 0; }
+    100%    { background-position: 100% 0; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .world-page[data-world="5"] .knight-walker.is-resting:not(.is-walking) { animation: none; }
+}
