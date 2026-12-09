@@ -90,7 +90,7 @@
         {
             titolo: "Il Diario di Stage",
             breve: "Il sito di questo diario, il mio progetto finale.",
-            testo: "L'elaborato finale: il sito del diario di stage, con i mondi dei falò, la forgia del progetto e la scheda del personaggio. Il sito è ufficialmente finito il 30 novembre, in anticipo sulla scadenza del 4 dicembre. Ora resta la presentazione, di cui va ancora concordata la data, e le eventuali modifiche in base ai feedback.",
+            testo: "L'elaborato finale: il sito del diario di stage, con i mondi dei falò, la forgia del progetto e la scheda del personaggio. Il sito è ufficialmente finito il 30 novembre, in anticipo sulla scadenza del 4 dicembre. La presentazione è oggi, 9 dicembre; poi ci saranno le eventuali modifiche in base ai feedback.",
             stato: "corso",
             settimane: [5, 6, 10, 11, 12, 13],
             fasi: [["Il sito", "fatta"], ["Rifinitura", "fatta"], ["Presentazione", "attuale"], ["Modifiche", "futura"]],

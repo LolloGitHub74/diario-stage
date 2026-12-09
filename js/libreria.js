@@ -29,6 +29,8 @@
           testo: "Il più stimolante finora: per riflettere bene su un tema non bisogna dare per scontato nulla, nemmeno la prima soluzione che sembra funzionare." },
         { titolo: "Problem solving", tipo: "skillalab", settimana: 9, icona: "puzzle", dorso: 4,
           testo: "Il laboratorio sul problem solving, svolto nella settimana 9. Il racconto arriva presto." },
+        { titolo: "Affrontare un colloquio", tipo: "skillalab", settimana: 13, icona: "porta", dorso: 4, tinta: 300,
+          testo: "Il laboratorio su come affrontare un colloquio, svolto nella settimana 13. Il racconto arriva presto." },
         { titolo: "RAG e modelli AI", tipo: "formazione", settimana: 2, icona: "cervello-ingranaggi", dorso: 5,
           testo: "Una formazione sui RAG e su come «ragionano» i modelli AI: ho approfondito cosa sono i token, i chunk e come funziona l'embedding." },
         { titolo: "Prompt design", tipo: "formazione", settimana: 5, icona: "penna", dorso: 6,
