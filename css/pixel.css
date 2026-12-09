@@ -6735,3 +6735,9 @@ html.show-start .sound-toggle { display: none; }
     .w5-star,
     .w5-petal { display: none; }
 }
+
+
+/* Le frecce del libro spariscono sulla prima e sull'ultima pagina */
+.lib-nav[hidden] {
+    display: none;
+}

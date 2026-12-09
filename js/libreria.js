@@ -18,19 +18,30 @@
     const LIBRI = [
         { titolo: "Il primo laboratorio", tipo: "skillalab", settimana: 1, icona: "porta", dorso: 1,
           pagine: [
-              "L'incontro di apertura, che mi ha lasciato molta curiosità per i laboratori successivi.",
-              "PAGINA DI PROVA 2. Qui racconterò di cosa abbiamo parlato durante il laboratorio.\n\nSecondo paragrafo di prova, per vedere come va a capo il testo.",
-              "PAGINA DI PROVA 3. Qui scriverò cosa ho imparato di nuovo.\n\nAltro paragrafo di prova.",
-              "PAGINA DI PROVA 4. E qui cosa mi porto via da questo laboratorio."
+              "L'incontro di apertura dei laboratori SkillaLab, il primo svolto con noi stagisti.",
+              "Mi ha lasciato parecchia curiosità sui prossimi incontri: promette di essere una riunione super formativa."
           ] },
         { titolo: "Dare e ricevere feedback", tipo: "skillalab", settimana: 2, icona: "feedback", dorso: 2,
-          testo: "Ho scoperto quanto un feedback, dato o ricevuto, possa influenzare davvero il lavoro di un team." },
+          pagine: [
+              "Il laboratorio sul dare e ricevere feedback, svolto nella settimana 2.",
+              "Ho scoperto quanto un feedback, dato o ricevuto, possa influenzare davvero il lavoro di un team."
+          ] },
         { titolo: "Scoprire il proprio talento", tipo: "skillalab", settimana: 4, icona: "talento", dorso: 3,
-          testo: "Il più stimolante finora: per riflettere bene su un tema non bisogna dare per scontato nulla, nemmeno la prima soluzione che sembra funzionare." },
+          pagine: [
+              "Il laboratorio per scoprire il proprio talento, svolto nella settimana 4.",
+              "Il più stimolante finora: per riflettere bene su un tema non bisogna dare per scontato nulla, nemmeno la prima soluzione che sembra funzionare."
+          ] },
         { titolo: "Problem solving", tipo: "skillalab", settimana: 9, icona: "puzzle", dorso: 4,
-          testo: "Il laboratorio sul problem solving, svolto nella settimana 9. Il racconto arriva presto." },
+          pagine: [
+              "Il laboratorio sul problem solving, svolto nella settimana 9.",
+              "Il racconto arriva presto."
+          ] },
         { titolo: "Affrontare un colloquio", tipo: "skillalab", settimana: 13, icona: "porta", dorso: 4, tinta: 300,
-          testo: "La cosa che mi è stata più utile: far trasparire solo determinate informazioni al datore di lavoro, o a chi conduce il colloquio. E soprattutto far passare l'idea che l'azienda ha bisogno di me, e non che io non veda l'ora di lavorare per loro." },
+          pagine: [
+              "Il laboratorio su come affrontare un colloquio, svolto nella settimana 13.",
+              "La cosa che mi è stata più utile: far trasparire solo determinate informazioni al datore di lavoro, o a chi conduce il colloquio.",
+              "E soprattutto far passare l'idea che l'azienda ha bisogno di me, e non che io non veda l'ora di lavorare per loro."
+          ] },
         { titolo: "RAG e modelli AI", tipo: "formazione", settimana: 2, icona: "cervello-ingranaggi", dorso: 5,
           testo: "Una formazione sui RAG e su come «ragionano» i modelli AI: ho approfondito cosa sono i token, i chunk e come funziona l'embedding." },
         { titolo: "Prompt design", tipo: "formazione", settimana: 5, icona: "penna", dorso: 6,
@@ -53,6 +64,8 @@
     const plaques = board.querySelectorAll(".lib-plaque");
     const view = win.querySelector(".lib-view");
     const stage = window.STAGE;
+    const prec = view.querySelector(".lib-nav-prev");
+    const succ = view.querySelector(".lib-nav-next");
     const el = {
         title: view.querySelector(".lib-title"),
         lv: view.querySelector(".lib-lv"),
@@ -148,6 +161,9 @@
         el.lv.dataset.week = w;
         el.lv.classList.toggle("is-locked", !aperto);
         el.lv.setAttribute("href", aperto ? "#livello-" + String(w).padStart(2, "0") : "#");
+        // Le frecce girano le pagine di questo libro: per cambiare libro si torna alla libreria
+        prec.hidden = telefono() || n === 0;
+        succ.hidden = telefono() || n >= numeroDoppie(libro) - 1;
         if (telefono()) {
             // Sul telefono tutte le pagine di seguito, su un'unica pergamena
             el.ltext.innerHTML = "";
@@ -172,22 +188,10 @@
     function sfoglia(dir) {
         if (inCorso) return;
         const libro = LIBRI[corrente];
-        let indice = corrente;
-        let n = doppia + dir;
-        if (n >= numeroDoppie(libro)) {
-            indice = corrente + 1;
-            n = 0;
-        } else if (n < 0) {
-            indice = (corrente - 1 + LIBRI.length) % LIBRI.length;
-            n = numeroDoppie(LIBRI[indice]) - 1;
-        }
-        if (telefono()) {
-            // Su telefono si passa da un libro all'altro, senza pagine da girare
-            const vicino = (corrente + dir + LIBRI.length) % LIBRI.length;
-            riempi(vicino, 0);
-            view.scrollTop = 0;
-            return;
-        }
+        const indice = corrente;
+        const n = doppia + dir;
+        // Ogni libro racconta un solo incontro: le pagine finiscono con il libro
+        if (telefono() || n < 0 || n >= numeroDoppie(libro)) return;
         const cambia = function () { riempi(indice, n); };
         if (senzaMoto()) { cambia(); return; }
 
@@ -225,8 +229,8 @@
         if (btn) mostra(Number(btn.dataset.i));
     });
 
-    view.querySelector(".lib-nav-prev").addEventListener("click", function () { sfoglia(-1); });
-    view.querySelector(".lib-nav-next").addEventListener("click", function () { sfoglia(1); });
+    prec.addEventListener("click", function () { sfoglia(-1); });
+    succ.addEventListener("click", function () { sfoglia(1); });
     view.querySelector(".lib-back").addEventListener("click", chiudiLibro);
 
     // Un clic sul buio intorno al libro lo richiude
