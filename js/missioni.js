@@ -18,37 +18,37 @@
         {
             titolo: "Shorts di Marina",
             breve: "Un video breve creato con l'AI, dallo storyboard alle modifiche.",
-            testo: "Un video breve realizzato con l'AI: dallo storyboard in formato verticale all'accesso a Google Flow, fino alle modifiche in base ai feedback delle ragazze.",
-            stato: "corso",
+            testo: "Un video breve realizzato con l'AI: dallo storyboard in formato verticale all'accesso a Google Flow, fino alle modifiche in base ai feedback delle ragazze, ormai completate.",
+            stato: "completata",
             settimane: [5, 6, 7, 8],
-            fasi: [["Storyboard", "fatta"], ["Feedback", "fatta"], ["Google Flow", "fatta"], ["Modifiche", "attuale"]],
+            fasi: [["Storyboard", "fatta"], ["Feedback", "fatta"], ["Google Flow", "fatta"], ["Modifiche", "fatta"]],
             aggiunta: "2026-10-05"
         },
         {
             titolo: "Identità di team",
             breve: "Il team AI come hub per gli altri team: idee, loghi e mockup.",
-            testo: "Il progetto per rendere il team AI un hub utile agli altri team: dal brainstorming dell'Open Day ai due loghi e al mockup dello spazio condiviso, presentati a inizio novembre, fino alla proposta puramente estetica da portare in una call.",
-            stato: "corso",
-            settimane: [6, 7, 8, 9, 10],
-            fasi: [["Open Day", "fatta"], ["Loghi e spazio", "fatta"], ["Proposta estetica", "attuale"], ["Call di proposta", "futura"]],
+            testo: "Il progetto per rendere il team AI un hub utile agli altri team: dal brainstorming dell'Open Day ai due loghi e al mockup dello spazio condiviso, presentati a inizio novembre, fino alla proposta puramente estetica, presentata in una call il 19 novembre.",
+            stato: "completata",
+            settimane: [6, 7, 8, 9, 10, 11],
+            fasi: [["Open Day", "fatta"], ["Loghi e spazio", "fatta"], ["Proposta estetica", "fatta"], ["Call di proposta", "fatta"]],
             aggiunta: "2026-10-12"
         },
         {
             titolo: "Newsletter",
             breve: "Una newsletter di team: format, mockup e test su Viva Agent.",
-            testo: "La newsletter del team, con Martina e Ari: studio di canali e format, mockup e documento con le note, test sull'ambiente Viva Agent e call sulla direzione finale. Ora preparo la prossima call.",
-            stato: "corso",
-            settimane: [8, 9, 10],
-            fasi: [["Format", "fatta"], ["Mockup", "fatta"], ["Viva Agent", "fatta"], ["Direzione finale", "fatta"], ["Prossima call", "attuale"]],
+            testo: "La newsletter del team, con Martina e Ari: studio di canali e format, mockup e documento con le note, test sull'ambiente Viva Agent e call sulla direzione finale, fino alle call conclusive del 19 novembre.",
+            stato: "completata",
+            settimane: [8, 9, 10, 11],
+            fasi: [["Format", "fatta"], ["Mockup", "fatta"], ["Viva Agent", "fatta"], ["Direzione finale", "fatta"], ["Call finali", "fatta"]],
             aggiunta: "2026-11-01"
         },
         {
             titolo: "Gestione dei feedback",
             breve: "Come raccogliere i feedback degli utenti e usarli davvero.",
-            testo: "Con Marti e Laura: come raccogliere i feedback lasciati dagli utenti sui simulatori e, soprattutto, come usarli nel concreto, con una proposta in Excel e una presentazione dei dati. Ora aspetto le indicazioni di Martina, dopo il confronto con Silvia.",
+            testo: "Con Marti e Laura: come raccogliere i feedback lasciati dagli utenti sui simulatori e, soprattutto, come usarli nel concreto, con una proposta in Excel e una presentazione dei dati. Con Martina ho poi concluso l'analisi dei feedback dei simulatori: prima la raccolta nel documento Word, poi il report finale, consegnato il 27 novembre. Ora aspetto il suo feedback finale.",
             stato: "attesa",
-            settimane: [2, 4, 5, 6, 8, 10],
-            fasi: [["Proposta", "fatta"], ["Presentazione", "fatta"], ["Indicazioni", "attuale"], ["Analisi", "futura"]],
+            settimane: [2, 4, 5, 6, 8, 10, 11, 12],
+            fasi: [["Proposta", "fatta"], ["Presentazione", "fatta"], ["Analisi", "fatta"], ["Report", "fatta"], ["Feedback di Martina", "attuale"]],
             aggiunta: "2026-09-14"
         },
         {
@@ -63,10 +63,10 @@
         {
             titolo: "Prova dei simulatori",
             breve: "Provare i simulatori di SkillaCloud e lasciare feedback.",
-            testo: "Esplorazione dei simulatori di SkillaCloud per capire come sono costruiti: Flavio, Giulia & co., Davide, Elena & co., Agata e Marina. Poi prove e feedback ogni venerdì, e il documento con i feedback sui simulatori assegnati. Per ora i test sono in stand-by: il server degli strumenti è spento.",
-            stato: "attesa",
-            settimane: [1, 3, 8, 9, 10],
-            fasi: [["Esplorazione", "fatta"], ["Feedback", "fatta"], ["Stand-by", "attuale"], ["Riprendere i test", "futura"]],
+            testo: "Esplorazione dei simulatori di SkillaCloud per capire come sono costruiti: Flavio, Giulia & co., Davide, Elena & co., Agata e Marina. Poi prove e feedback ogni venerdì, e il documento con i feedback sui simulatori assegnati. I test sono stati a lungo in stand-by, perché il server degli strumenti era spento; ora sono ripresi: venerdì 4 dicembre ho testato Tom, il simulatore di Martina, e ho lasciato il mio feedback.",
+            stato: "corso",
+            settimane: [1, 3, 8, 9, 10, 13],
+            fasi: [["Esplorazione", "fatta"], ["Feedback", "fatta"], ["Stand-by", "fatta"], ["Riprendere i test", "attuale"]],
             aggiunta: "2026-09-07"
         },
         {
@@ -90,10 +90,10 @@
         {
             titolo: "Il Diario di Stage",
             breve: "Il sito di questo diario, il mio progetto finale.",
-            testo: "L'elaborato finale: il sito del diario di stage, con i mondi dei falò, la forgia del progetto e la scheda del personaggio. Il 23, 24 e 25 novembre ho tre pomeriggi dedicati, poi la rifinitura e la presentazione.",
+            testo: "L'elaborato finale: il sito del diario di stage, con i mondi dei falò, la forgia del progetto e la scheda del personaggio. Il sito è ufficialmente finito il 30 novembre, in anticipo sulla scadenza del 4 dicembre. Ora resta la presentazione, di cui va ancora concordata la data, e le eventuali modifiche in base ai feedback.",
             stato: "corso",
-            settimane: [5, 6, 10],
-            fasi: [["Il sito", "attuale"], ["Rifinitura", "futura"], ["Presentazione", "futura"], ["Modifiche", "futura"]],
+            settimane: [5, 6, 10, 11, 12, 13],
+            fasi: [["Il sito", "fatta"], ["Rifinitura", "fatta"], ["Presentazione", "attuale"], ["Modifiche", "futura"]],
             aggiunta: "2026-10-05"
         },
         {
@@ -108,10 +108,10 @@
         {
             titolo: "Video di Flora",
             breve: "Lo storyboard del video di Flora, in attesa di feedback.",
-            testo: "Ho testato Flora e capito come introdurla, poi ho scritto e consegnato lo storyboard del video: c'è solo l'immagine del personaggio, nessun altro input grafico. Ora aspetto i feedback.",
+            testo: "Ho testato Flora e capito come introdurla, poi ho scritto e consegnato lo storyboard del video: c'è solo l'immagine del personaggio, nessun altro input grafico. Dopo i commenti l'ho rivisto e inviato nel gruppo: ora aspetto il feedback delle ragazze.",
             stato: "attesa",
-            settimane: [10],
-            fasi: [["Test di Flora", "fatta"], ["Storyboard", "fatta"], ["Feedback", "attuale"]],
+            settimane: [10, 11, 12],
+            fasi: [["Test di Flora", "fatta"], ["Storyboard", "fatta"], ["Revisione", "fatta"], ["Feedback", "attuale"]],
             aggiunta: "2026-11-12"
         }
     ];
