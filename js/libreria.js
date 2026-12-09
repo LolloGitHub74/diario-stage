@@ -24,12 +24,14 @@
         { titolo: "Dare e ricevere feedback", tipo: "skillalab", settimana: 2, icona: "feedback", dorso: 2,
           pagine: [
               "Il laboratorio sul dare e ricevere feedback, svolto nella settimana 2.",
-              "Ho scoperto quanto un feedback, dato o ricevuto, possa influenzare davvero il lavoro di un team."
+              "Ho scoperto quanto un feedback, dato o ricevuto, possa influenzare davvero il lavoro di un team. Per muoversi bene bisogna capire sempre in che direzione si sta andando, e un feedback è come una bussola: ti dice se la strada è quella giusta. Per questo bisogna imparare ad accettare qualsiasi critica, anche quando al momento non fa piacere.",
+              "Non bisogna quindi avere paura di chiedere un feedback, nemmeno a costo di essere giudicati in maniera negativa. Anzi: da un feedback esce sempre uno spunto nuovo, un dettaglio a cui da soli non avremmo mai pensato, e che fa fare un passo avanti al lavoro."
           ] },
         { titolo: "Scoprire il proprio talento", tipo: "skillalab", settimana: 4, icona: "talento", dorso: 3,
           pagine: [
               "Il laboratorio per scoprire il proprio talento, svolto nella settimana 4.",
-              "Il più stimolante finora: per riflettere bene su un tema non bisogna dare per scontato nulla, nemmeno la prima soluzione che sembra funzionare."
+              "Il più stimolante finora: per riflettere bene su un tema non bisogna dare per scontato nulla, nemmeno la prima soluzione che sembra funzionare.",
+              "Secondo me la via più giusta per scoprire il proprio talento è sperimentare, provare cose diverse e continuare a sbagliare: solo sbagliando si capisce davvero come si fanno le cose. Ogni errore diventa un indizio su ciò che ci riesce meglio, e per questo non va temuto."
           ] },
         { titolo: "Problem solving", tipo: "skillalab", settimana: 9, icona: "puzzle", dorso: 4,
           pagine: [
