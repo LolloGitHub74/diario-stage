@@ -36,7 +36,6 @@
         { titolo: "Problem solving", tipo: "skillalab", settimana: 9, icona: "puzzle", dorso: 4,
           pagine: [
               "Il laboratorio sul problem solving, svolto nella settimana 9.",
-              "Mi è piaciuto un sacco l'attività di brainstorming che abbiamo svolto: tante idee messe sul tavolo una dopo l'altra, senza paura di sbagliare.",
               "Ho capito che i problemi si risolvono meglio lavorando insieme: ognuno guarda la questione da un punto di vista diverso, e dall'incontro di idee diverse nasce la soluzione migliore.",
               "E non bisogna mai sottovalutare le proprie idee: anche quella che sembra la più piccola o la più banale può essere proprio quella che fa partire tutto."
           ] },
