@@ -101,12 +101,43 @@
         FRAME.forEach(function (src) { new Image().src = src; });
     }
 
-    function pagineDi(libro) {
-        return libro.pagine || [libro.testo];
+    // Le pagine del libro aperto, già adattate allo spazio della pagina:
+    // il testo scritto in LIBRI scorre da una pagina all'altra e, se non ci
+    // sta, si aggiungono pagine
+    let adattate = [""];
+
+    function numeroDoppie() {
+        return 1 + Math.ceil((adattate.length - 1) / 2);
     }
 
-    function numeroDoppie(libro) {
-        return 1 + Math.ceil((pagineDi(libro).length - 1) / 2);
+    function adatta(libro) {
+        const grezzo = libro.pagine || [libro.testo];
+        if (telefono()) return [grezzo.join("\n\n")];
+        const paragrafiLibro = grezzo.join("\n\n").split(/\n\n+/).filter(Boolean);
+        const casella = el.rtext;
+        const pagina = casella.parentElement;
+        const sta = function (blocco) {
+            casella.innerHTML = paragrafi(blocco.join("\n\n"));
+            return casella.offsetHeight <= pagina.clientHeight;
+        };
+        const risultato = [];
+        let corrente = [];
+        paragrafiLibro.forEach(function (paragrafo) {
+            corrente.push("");
+            paragrafo.split(/\s+/).forEach(function (parola) {
+                const ultimo = corrente.length - 1;
+                const prova = corrente.slice();
+                prova[ultimo] = (prova[ultimo] ? prova[ultimo] + " " : "") + parola;
+                if (sta(prova) || !corrente.join("")) {
+                    corrente = prova;
+                } else {
+                    risultato.push(corrente.join("\n\n"));
+                    corrente = [parola];
+                }
+            });
+        });
+        if (corrente.length) risultato.push(corrente.join("\n\n"));
+        return risultato.length ? risultato : [""];
     }
 
     function paragrafi(testo) {
@@ -151,7 +182,7 @@
     function riempi(indice, n) {
         corrente = (indice + LIBRI.length) % LIBRI.length;
         const libro = LIBRI[corrente];
-        const pagine = pagineDi(libro);
+        const pagine = adattate;
         const w = libro.settimana;
         const aperto = !stage || stage.state(w) !== "locked";
         const nome = "LV " + String(w).padStart(2, "0");
@@ -165,7 +196,7 @@
         el.lv.setAttribute("href", aperto ? "#livello-" + String(w).padStart(2, "0") : "#");
         // Le frecce girano le pagine di questo libro: per cambiare libro si torna alla libreria
         prec.hidden = telefono() || n === 0;
-        succ.hidden = telefono() || n >= numeroDoppie(libro) - 1;
+        succ.hidden = telefono() || n >= numeroDoppie() - 1;
         if (telefono()) {
             // Sul telefono tutte le pagine di seguito, su un'unica pergamena
             el.ltext.innerHTML = "";
@@ -181,8 +212,10 @@
 
     function mostra(indice) {
         precarica();
-        riempi(indice, 0);
         view.hidden = false;
+        corrente = indice;
+        adattate = adatta(LIBRI[indice]);
+        riempi(indice, 0);
         view.querySelector(".lib-back").focus({ preventScroll: true });
     }
 
@@ -193,7 +226,7 @@
         const indice = corrente;
         const n = doppia + dir;
         // Ogni libro racconta un solo incontro: le pagine finiscono con il libro
-        if (telefono() || n < 0 || n >= numeroDoppie(libro)) return;
+        if (telefono() || n < 0 || n >= numeroDoppie()) return;
         const cambia = function () { riempi(indice, n); };
         if (senzaMoto()) { cambia(); return; }
 
@@ -216,6 +249,19 @@
         };
         passo();
     }
+
+    // Se cambia la misura della pagina il testo si dispone di nuovo
+    let rifacendo = 0;
+    function rifai() {
+        clearTimeout(rifacendo);
+        rifacendo = setTimeout(function () {
+            if (view.hidden || corrente < 0) return;
+            adattate = adatta(LIBRI[corrente]);
+            riempi(corrente, Math.min(doppia, numeroDoppie() - 1));
+        }, 150);
+    }
+    window.addEventListener("resize", rifai);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", rifai);
 
     function chiudiLibro() {
         view.hidden = true;
