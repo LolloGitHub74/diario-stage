@@ -45,10 +45,10 @@
         {
             titolo: "Gestione dei feedback",
             breve: "Come raccogliere i feedback degli utenti e usarli davvero.",
-            testo: "Con Marti e Laura: come raccogliere i feedback lasciati dagli utenti sui simulatori e, soprattutto, come usarli nel concreto, con una proposta in Excel e una presentazione dei dati. Con Martina ho poi concluso l'analisi dei feedback dei simulatori: prima la raccolta nel documento Word, poi il report finale, consegnato il 27 novembre. Ora aspetto il suo feedback finale.",
-            stato: "attesa",
-            settimane: [2, 4, 5, 6, 8, 10, 11, 12],
-            fasi: [["Proposta", "fatta"], ["Presentazione", "fatta"], ["Analisi", "fatta"], ["Report", "fatta"], ["Feedback di Martina", "attuale"]],
+            testo: "Con Marti e Laura: come raccogliere i feedback lasciati dagli utenti sui simulatori e, soprattutto, come usarli nel concreto, con una proposta in Excel e una presentazione dei dati. Con Martina ho poi concluso l'analisi dei feedback dei simulatori: prima la raccolta nel documento Word, poi il report finale, consegnato il 27 novembre. Martina si è congratulata per il lavoro, e l'attività è conclusa.",
+            stato: "completata",
+            settimane: [2, 4, 5, 6, 8, 10, 11, 12, 14],
+            fasi: [["Proposta", "fatta"], ["Presentazione", "fatta"], ["Analisi", "fatta"], ["Report", "fatta"], ["Feedback di Martina", "fatta"]],
             aggiunta: "2026-09-14"
         },
         {
@@ -90,10 +90,10 @@
         {
             titolo: "Il Diario di Stage",
             breve: "Il sito di questo diario, il mio progetto finale.",
-            testo: "L'elaborato finale: il sito del diario di stage, con i mondi dei falò, la forgia del progetto e la scheda del personaggio. Il sito è ufficialmente finito il 30 novembre, in anticipo sulla scadenza del 4 dicembre. La presentazione è oggi, 9 dicembre; poi ci saranno le eventuali modifiche in base ai feedback.",
-            stato: "corso",
-            settimane: [5, 6, 10, 11, 12, 13],
-            fasi: [["Il sito", "fatta"], ["Rifinitura", "fatta"], ["Presentazione", "attuale"], ["Modifiche", "futura"]],
+            testo: "L'elaborato finale: il sito del diario di stage, con i mondi dei falò, la forgia del progetto e la scheda del personaggio. Il sito è ufficialmente finito il 30 novembre, in anticipo sulla scadenza del 4 dicembre. L'ho presentato il 9 dicembre insieme agli altri elaborati finali, e sono stati super apprezzati.",
+            stato: "completata",
+            settimane: [5, 6, 10, 11, 12, 13, 14],
+            fasi: [["Il sito", "fatta"], ["Rifinitura", "fatta"], ["Presentazione", "fatta"], ["Modifiche", "fatta"]],
             aggiunta: "2026-10-05"
         },
         {
