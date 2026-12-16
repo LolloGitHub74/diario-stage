@@ -45,6 +45,13 @@
               "La cosa che mi è stata più utile: far trasparire solo determinate informazioni al datore di lavoro, o a chi conduce il colloquio.",
               "E soprattutto far passare l'idea che l'azienda ha bisogno di me, e non che io non veda l'ora di lavorare per loro."
           ] },
+        { titolo: "Public speaking", tipo: "skillalab", settimana: 15, icona: "penna", dorso: 2, tinta: 90,
+          pagine: [
+              "Lo Skillalab sul public speaking, svolto nella settimana 15.",
+              "L'incontro si basava sull'elaborare una presentazione di 5 minuti, dopo aver condiviso all'inizio un video di public speaking. La presentazione non doveva essere per forza collegata al video, ma io l'ho collegata. È stato molto stimolante e molto divertente.",
+              "Mi sono divertito anche a criticare i lavori degli altri, cercando i peli nell'uovo per aiutarli a migliorare.",
+              "Una skill personale che ne è uscita: sono bravo ad accettare le critiche, a differenza di altre persone."
+          ] },
         { titolo: "RAG e modelli AI", tipo: "formazione", settimana: 2, icona: "cervello-ingranaggi", dorso: 5,
           testo: "Una formazione sui RAG e su come «ragionano» i modelli AI: ho approfondito cosa sono i token, i chunk e come funziona l'embedding." },
         { titolo: "Prompt design", tipo: "formazione", settimana: 5, icona: "penna", dorso: 6,
@@ -118,8 +125,9 @@
         const casella = el.rtext;
         const pagina = casella.parentElement;
         const sta = function (blocco) {
-            casella.innerHTML = paragrafi(blocco.join("\n\n"));
-            return casella.offsetHeight <= pagina.clientHeight;
+            casella.innerHTML = paragrafi(blocco.filter(Boolean).join("\n\n"));
+            // un filo di margine in fondo
+            return casella.offsetHeight <= pagina.clientHeight - 4;
         };
         const risultato = [];
         let corrente = [];
@@ -132,12 +140,12 @@
                 if (sta(prova) || !corrente.join("")) {
                     corrente = prova;
                 } else {
-                    risultato.push(corrente.join("\n\n"));
+                    risultato.push(corrente.filter(Boolean).join("\n\n"));
                     corrente = [parola];
                 }
             });
         });
-        if (corrente.length) risultato.push(corrente.join("\n\n"));
+        if (corrente.join("")) risultato.push(corrente.filter(Boolean).join("\n\n"));
         return risultato.length ? risultato : [""];
     }
 
